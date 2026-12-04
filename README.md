@@ -46,14 +46,26 @@ Steam quando disponível; caso contrário, é criado um ícone PNG padrão.
 - Zenity ou KDialog é opcional; se nenhum estiver instalado, o gerenciador usa
   o terminal.
 
-No Fedora, os pacotes da interface e do sandbox podem ser instalados com:
+No Fedora, instale os componentes nativos da interface e do sandbox:
 
 ```bash
 sudo dnf install python3 python3-gobject gtk3 bubblewrap zenity
 ```
 
-Instale ou disponibilize `appimagetool` no `PATH` separadamente. `wine` só é
-necessário quando o jogo não tem um Proton selecionável.
+Crie o ambiente virtual com acesso aos pacotes do sistema (PyGObject/GTK é
+fornecido pelo Fedora) e instale as dependências Python:
+
+```bash
+python3 -m venv --system-site-packages .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+`requirements.txt` declara PyGObject, a dependência Python usada pela interface.
+O GTK 3, Bubblewrap, Zenity/KDialog e `appimagetool` são componentes do sistema,
+não pacotes Python; instale ou disponibilize `appimagetool` no `PATH`
+separadamente. `wine` só é necessário quando o jogo não tem um Proton
+selecionável.
 
 ### Fedora no WSL
 
